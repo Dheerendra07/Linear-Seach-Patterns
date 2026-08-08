@@ -1,51 +1,45 @@
-# 🔎 Linear Search — DSA in JavaScript
+# Linear Search — DSA in JavaScript
 
 Linear Search is one of the simplest searching techniques in Data Structures and Algorithms.
 
-I am learning Linear Search from **basic searching to different problem-solving patterns** using JavaScript.
-
-The main idea is simple:
-
-> **Check elements one by one until the required condition is satisfied.**
+I am learning Linear Search by solving different problems and understanding the reusable patterns behind them.
 
 ---
 
-## 📌 What is Linear Search?
+## What is Linear Search?
 
-Linear Search traverses an array sequentially from left to right and checks each element against a target or condition.
+Linear Search checks every element one by one from left to right until the required element or condition is found.
 
 ### Basic Pattern
 
 ```js
 for (let i = 0; i < arr.length; i++) {
-  if (condition) {
-    // required operation
-  }
+    if (condition) {
+        // required operation
+    }
 }
 ```
 
-The important thing I learned is that **Linear Search is not limited to finding one element**.
+The main idea is:
 
-The same traversal pattern can solve many different problems.
+**Traverse → Check Condition → Perform Operation → Return/Update Result**
 
 ---
 
-# 🧠 Patterns Covered
+# Patterns Covered
 
-This folder contains **10 important Linear Search patterns**.
-
-| #   | Pattern                      | What I Learned                            |
-| --- | ---------------------------- | ----------------------------------------- |
-| 01  | Search Element               | Find the index of a target                |
-| 02  | Element Present              | Check whether target exists               |
-| 03  | First Occurrence             | Find the first index                      |
-| 04  | Last Occurrence              | Find the last index                       |
-| 05  | Count Occurrences            | Count how many times target appears       |
-| 06  | All Occurrences              | Store all matching indexes                |
-| 07  | Find Minimum                 | Find the smallest element                 |
-| 08  | Find Maximum                 | Find the largest element                  |
-| 09  | First Even Number            | Search using a condition                  |
-| 10  | First Number Greater Than 50 | Find first element satisfying a condition |
+| #  | Pattern                      | What I Learned                                |
+| -- | ---------------------------- | --------------------------------------------- |
+| 01 | Search Element               | Find the index of a target                    |
+| 02 | Element Present              | Check whether target exists                   |
+| 03 | First Occurrence             | Find the first index                          |
+| 04 | Last Occurrence              | Find the last index                           |
+| 05 | Count Occurrences            | Count how many times target appears           |
+| 06 | All Occurrences              | Find all matching indexes                     |
+| 07 | Find Minimum                 | Find the smallest element                     |
+| 08 | Find Maximum                 | Find the largest element                      |
+| 09 | First Even Number            | Search using a condition                      |
+| 10 | First Number Greater Than 50 | Find the first element satisfying a condition |
 
 ---
 
@@ -66,16 +60,14 @@ Answer = 2
 
 ### Key Learning
 
-- Traverse the array
-- Compare every element with target
-- Return index when found
-- Return `-1` if not found
+* Traverse the array.
+* Compare every element with the target.
+* Return the index when found.
+* Return `-1` if the target is not found.
 
-📁 File:
+### File
 
-```text
-01-search-element.js
-```
+`01-search-element.js`
 
 ---
 
@@ -96,18 +88,16 @@ Answer = true
 
 ### Key Learning
 
-Instead of returning an index, I can return a **boolean**.
+Instead of returning an index, we can return a boolean.
 
 ```text
 Found     → true
 Not found → false
 ```
 
-📁 File:
+### File
 
-```text
-02-element-present.js
-```
+`02-element-present.js`
 
 ---
 
@@ -115,7 +105,7 @@ Not found → false
 
 ### Problem
 
-Find the index of the first occurrence of a target.
+Find the index of the first occurrence of a target element.
 
 ### Example
 
@@ -128,21 +118,17 @@ Answer = 1
 
 ### Key Learning
 
-The moment I find the target, I can immediately return.
+When the first matching element is found, we can immediately return its index.
 
 ```js
 if (arr[i] === target) {
-  return i;
+    return i;
 }
 ```
 
-This naturally gives the **first occurrence**.
+### File
 
-📁 File:
-
-```text
-03-first-occurrence.js
-```
+`03-first-occurrence.js`
 
 ---
 
@@ -150,7 +136,7 @@ This naturally gives the **first occurrence**.
 
 ### Problem
 
-Find the index of the last occurrence.
+Find the index of the last occurrence of a target element.
 
 ### Example
 
@@ -163,23 +149,21 @@ Answer = 3
 
 ### Key Learning
 
-Here I cannot stop at the first match.
+We cannot stop at the first match.
 
-I keep traversing and update the index whenever the target is found.
+We continue traversing the array and update the index whenever the target is found.
 
 ```js
 let index = -1;
 
 if (arr[i] === target) {
-  index = i;
+    index = i;
 }
 ```
 
-📁 File:
+### File
 
-```text
-04-last-occurrence.js
-```
+`04-last-occurrence.js`
 
 ---
 
@@ -187,7 +171,7 @@ if (arr[i] === target) {
 
 ### Problem
 
-Count how many times a target occurs.
+Count how many times a target element occurs.
 
 ### Example
 
@@ -200,25 +184,23 @@ Answer = 3
 
 ### Key Learning
 
-Use a counter.
+Use a counter and increment it whenever the target is found.
 
 ```js
 let count = 0;
 
 if (arr[i] === target) {
-  count++;
+    count++;
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Condition + Counter**
+**Condition + Counter**
 
-📁 File:
+### File
 
-```text
-05-count-occurrences.js
-```
+`05-count-occurrences.js`
 
 ---
 
@@ -226,7 +208,7 @@ Important pattern:
 
 ### Problem
 
-Find the indexes of every occurrence of a target.
+Find the indexes of all occurrences of a target element.
 
 ### Example
 
@@ -239,25 +221,23 @@ Answer = [1, 3, 5]
 
 ### Key Learning
 
-Instead of storing only one answer, I can store multiple answers.
+Instead of storing only one answer, we can store multiple answers in another array.
 
 ```js
 let indexes = [];
 
 if (arr[i] === target) {
-  indexes.push(i);
+    indexes.push(i);
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Condition + Result Array**
+**Condition + Result Array**
 
-📁 File:
+### File
 
-```text
-06-all-occurrences.js
-```
+`06-all-occurrences.js`
 
 ---
 
@@ -283,23 +263,21 @@ Start with the first element as the current minimum.
 let min = arr[0];
 ```
 
-Then compare every next element.
+Then compare every remaining element.
 
 ```js
 if (arr[i] < min) {
-  min = arr[i];
+    min = arr[i];
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Initialize → Compare → Update**
+**Initialize → Compare → Update**
 
-📁 File:
+### File
 
-```text
-07-find-minimum.js
-```
+`07-find-minimum.js`
 
 ---
 
@@ -307,7 +285,7 @@ Important pattern:
 
 ### Problem
 
-Find the largest element.
+Find the largest element in an array.
 
 ### Example
 
@@ -319,25 +297,27 @@ Answer = 80
 
 ### Key Learning
 
-Same pattern as minimum, but comparison changes.
+Start with the first element as the current maximum.
 
 ```js
 let max = arr[0];
+```
 
+Then update it whenever a larger element is found.
+
+```js
 if (arr[i] > max) {
-  max = arr[i];
+    max = arr[i];
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Initialize → Compare → Update**
+**Initialize → Compare → Update**
 
-📁 File:
+### File
 
-```text
-08-find-maximum.js
-```
+`08-find-maximum.js`
 
 ---
 
@@ -357,25 +337,23 @@ Answer = 12
 
 ### Key Learning
 
-Linear Search does not always require a target.
+Linear Search does not always require a fixed target.
 
-I can search for an **element satisfying a condition**.
+We can search for an element that satisfies a condition.
 
 ```js
 if (arr[i] % 2 === 0) {
-  return arr[i];
+    return arr[i];
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Search based on condition**
+**Search using a condition**
 
-📁 File:
+### File
 
-```text
-09-first-even-number.js
-```
+`09-first-even-number.js`
 
 ---
 
@@ -395,153 +373,202 @@ Answer = 60
 
 ### Key Learning
 
-Again, there is no fixed target.
-
-I simply search for the **first element satisfying a condition**.
+Again, we search for the first element that satisfies a condition.
 
 ```js
 if (arr[i] > 50) {
-  return arr[i];
+    return arr[i];
 }
 ```
 
-Important pattern:
+### Pattern
 
-> **Find first element satisfying a condition**
+**Find first element satisfying a condition**
 
-📁 File:
+### File
 
-```text
-10-first-greater-than-50.js
-```
+`10-first-greater-than-50.js`
 
 ---
 
-# 🔥 Patterns I Learned
+# Important Patterns I Learned
 
-After solving these 10 problems, I can identify these reusable patterns:
+After solving these problems, I learned that the same Linear Search loop can be used in many different ways.
 
-### 1. Search + Return
-
-```js
-if (arr[i] === target) {
-  return i;
-}
-```
-
-### 2. Search + Boolean
+## 1. Search + Return
 
 ```js
 if (arr[i] === target) {
-  return true;
+    return i;
 }
 ```
 
-### 3. Search + Counter
+Used for:
+
+* Searching an element
+* First occurrence
+
+---
+
+## 2. Search + Boolean
 
 ```js
 if (arr[i] === target) {
-  count++;
+    return true;
 }
 ```
 
-### 4. Search + Result Array
+Used for:
+
+* Checking whether an element exists
+
+---
+
+## 3. Search + Counter
 
 ```js
 if (arr[i] === target) {
-  result.push(i);
+    count++;
 }
 ```
 
-### 5. Search + Minimum
+Used for:
+
+* Counting occurrences
+
+---
+
+## 4. Search + Result Array
+
+```js
+if (arr[i] === target) {
+    result.push(i);
+}
+```
+
+Used for:
+
+* Finding all occurrences
+
+---
+
+## 5. Search + Minimum
 
 ```js
 if (arr[i] < min) {
-  min = arr[i];
+    min = arr[i];
 }
 ```
 
-### 6. Search + Maximum
+Used for:
+
+* Finding minimum
+
+---
+
+## 6. Search + Maximum
 
 ```js
 if (arr[i] > max) {
-  max = arr[i];
+    max = arr[i];
 }
 ```
 
-### 7. Search + Condition
+Used for:
+
+* Finding maximum
+
+---
+
+## 7. Search + Condition
 
 ```js
 if (condition) {
-  return arr[i];
+    return arr[i];
 }
 ```
 
----
+Used for:
 
-# ⏱️ Time & Space Complexity
-
-For an array of `n` elements:
-
-| Case             | Complexity |
-| ---------------- | ---------- |
-| Best Case        | `O(1)`     |
-| Average Case     | `O(n)`     |
-| Worst Case       | `O(n)`     |
-| Space Complexity | `O(1)`     |
-
-Some patterns that store results, such as **All Occurrences**, can require `O(k)` extra space where `k` is the number of matches.
+* First even number
+* First number greater than 50
+* Similar condition-based problems
 
 ---
 
-# ⚠️ Important Point
+# Time Complexity
 
-Linear Search **does not require a sorted array**.
+For an array containing `n` elements:
 
-Example:
+| Case         | Time Complexity |
+| ------------ | --------------- |
+| Best Case    | O(1)            |
+| Average Case | O(n)            |
+| Worst Case   | O(n)            |
+
+### Space Complexity
+
+Usually:
+
+```text
+O(1)
+```
+
+However, problems like **All Occurrences** may require additional space to store the result indexes.
+
+---
+
+# Important Point
+
+Linear Search does **not** require a sorted array.
+
+For example:
 
 ```text
 [50, 10, 80, 20, 5]
 ```
 
-We can still search normally.
+We can still perform Linear Search normally.
 
-This is different from **Binary Search**, which requires the data to be sorted.
+This is different from Binary Search, where the array generally needs to be sorted.
 
 ---
 
-# 🎯 My Learning Takeaway
+# My Learning Takeaway
 
-From these 10 problems, I learned that Linear Search is not just:
+The most important thing I learned from Linear Search is that it is not just an algorithm for finding an element.
 
-> "Find an element."
+It is also a basic **array traversal pattern**.
 
-It is actually a basic **array traversal pattern**.
+The same loop can be used to:
 
-The same loop can be modified to:
+* Find an element
+* Check an element
+* Count elements
+* Find first occurrence
+* Find last occurrence
+* Find all occurrences
+* Find minimum
+* Find maximum
+* Search using conditions
 
-- Find
-- Check
-- Count
-- Store
-- Compare
-- Track minimum
-- Track maximum
-- Find first matching element
-- Find last matching element
-- Search using conditions
-
-The most important thing I want to remember is:
+The core pattern is:
 
 ```text
-Traverse → Check Condition → Perform Operation → Return/Update Result
+Traverse
+   ↓
+Check Condition
+   ↓
+Perform Operation
+   ↓
+Return / Update Result
 ```
 
-This pattern will help me understand more advanced array problems later.
+Understanding this pattern will help me solve more advanced array problems.
 
 ---
 
-# 📂 Files
+# Folder Structure
 
 ```text
 01-Linear-Search/
@@ -562,9 +589,9 @@ This pattern will help me understand more advanced array problems later.
 
 ---
 
-## 🚀 Next
+# Next Step
 
-After completing Linear Search, I will move towards:
+After completing Linear Search, the next topic is:
 
 ```text
 Linear Search
@@ -575,7 +602,7 @@ Two Pointers
       ↓
 Sliding Window
       ↓
-More Array Patterns
+Advanced Array Patterns
 ```
 
-**Goal:** Understand the pattern behind the problem instead of just memorizing the solution.
+**Goal: Understand the pattern, not just memorize the solution.**
